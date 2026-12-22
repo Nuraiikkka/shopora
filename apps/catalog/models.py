@@ -11,6 +11,8 @@ from apps.users.models import Role
 
 class Category(AbstractBaseModel):
     name = models.CharField(_("name"), max_length=120)
+    name_ru = models.CharField(_("name (Russian)"), max_length=120, blank=True)
+    name_kk = models.CharField(_("name (Kazakh)"), max_length=120, blank=True)
     slug = models.SlugField(max_length=140, unique=True, blank=True, allow_unicode=True)
     parent = models.ForeignKey(
         "self",
@@ -20,6 +22,8 @@ class Category(AbstractBaseModel):
         related_name="children",
     )
     description = models.TextField(_("description"), blank=True)
+    description_ru = models.TextField(_("description (Russian)"), blank=True)
+    description_kk = models.TextField(_("description (Kazakh)"), blank=True)
     is_active = models.BooleanField(_("active"), default=True)
 
     class Meta:
@@ -61,8 +65,12 @@ class Product(AbstractBaseModel):
         Category, on_delete=models.PROTECT, related_name="products"
     )
     name = models.CharField(_("name"), max_length=255)
+    name_ru = models.CharField(_("name (Russian)"), max_length=255, blank=True)
+    name_kk = models.CharField(_("name (Kazakh)"), max_length=255, blank=True)
     slug = models.SlugField(max_length=280, unique=True, blank=True, allow_unicode=True)
     description = models.TextField(_("description"), blank=True)
+    description_ru = models.TextField(_("description (Russian)"), blank=True)
+    description_kk = models.TextField(_("description (Kazakh)"), blank=True)
     price = models.DecimalField(_("price"), max_digits=12, decimal_places=2)
     is_active = models.BooleanField(_("active"), default=True)
 

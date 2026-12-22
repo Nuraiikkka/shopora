@@ -1,4 +1,5 @@
 from django.db.models import QuerySet
+from django.utils.translation import gettext as _
 from rest_framework import generics, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.request import Request
@@ -39,7 +40,7 @@ class VerifyEmailView(generics.GenericAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response({"detail": "Email verified."})
+        return Response({"detail": _("Email verified.")})
 
 
 class ResendOtpView(generics.GenericAPIView):
@@ -51,7 +52,7 @@ class ResendOtpView(generics.GenericAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response({"detail": "If the account exists, a code was sent."})
+        return Response({"detail": _("If the account exists, a code was sent.")})
 
 
 class LoginView(TokenObtainPairView):
@@ -93,7 +94,7 @@ class ChangePasswordView(generics.GenericAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response({"detail": "Password changed."})
+        return Response({"detail": _("Password changed.")})
 
 
 class UserListView(QueryFilterMixin, generics.ListAPIView):

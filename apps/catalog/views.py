@@ -2,6 +2,7 @@ from typing import Any
 
 from django.db.models import Prefetch, ProtectedError, QuerySet
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext as _
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
@@ -89,7 +90,9 @@ class CategoryDeleteView(generics.DestroyAPIView):
         try:
             instance.delete()
         except ProtectedError as exc:
-            raise ConflictError("The category has products or subcategories.") from exc
+            raise ConflictError(
+                _("The category has products or subcategories.")
+            ) from exc
 
 
 # ---------- products ----------
