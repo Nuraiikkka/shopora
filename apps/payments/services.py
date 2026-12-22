@@ -9,6 +9,7 @@ from apps.orders.services import apply_transition
 from apps.users.models import User
 
 from .models import Payment, PaymentStatus
+from .tasks import send_payment_receipt
 
 
 @transaction.atomic
@@ -35,6 +36,7 @@ def pay_order(order_id: int, user: User, *, succeed: bool) -> Payment:
         order=order, amount=order.total_amount, status=PaymentStatus.SUCCEEDED
     )
     apply_transition(order.pk, OrderStatus.PAID, actor=user, comment="Payment received")
+    transaction.on_commit(lambda: send_payment_receipt.delay(payment.pk))
     return payment
 
 

@@ -2,13 +2,13 @@ import secrets
 
 from django.conf import settings
 from django.core.cache import cache
-from django.core.mail import send_mail
-from django.utils.translation import gettext as _
+from django.utils import translation
 from rest_framework.exceptions import Throttled
 
 from apps.core.decorators import log_execution_time
 
 from .models import User
+from .tasks import send_otp_message
 
 
 def _code_key(email: str) -> str:
@@ -50,11 +50,6 @@ def verify_otp(email: str, code: str) -> bool:
 
 @log_execution_time
 def send_otp_email(user: User) -> None:
+    """Creates the code now (so the cooldown answers 429 at once), mails it later."""
     code = issue_otp(user.email)
-    send_mail(
-        subject=_("Your Shopora confirmation code"),
-        message=_("Your code is %(code)s. It is valid for %(minutes)s minutes.")
-        % {"code": code, "minutes": settings.OTP_TTL_SECONDS // 60},
-        from_email=None,
-        recipient_list=[user.email],
-    )
+    send_otp_message.delay(user.email, code, translation.get_language())

@@ -1,5 +1,7 @@
 from datetime import timedelta
 
+from celery.schedules import crontab
+
 from .conf import BASE_DIR, env
 
 SECRET_KEY = env("SECRET_KEY")
@@ -88,6 +90,7 @@ CACHES = {
 RESPONSE_CACHE_ENABLED = env.bool("RESPONSE_CACHE_ENABLED", default=True)
 RESPONSE_CACHE_TTL = 60 * 5
 
+ORDER_PAYMENT_TIMEOUT_MINUTES = 30  # unpaid orders are cancelled after this
 LOCK_TIMEOUT_SECONDS = 30  # a lock of a dead worker is freed after this
 LOCK_WAIT_SECONDS = 5  # how long a request waits for a busy lock
 
@@ -164,6 +167,52 @@ CELERY_BROKER_URL = env("CELERY_BROKER_URL", default="redis://localhost:6379/1")
 CELERY_RESULT_BACKEND = CELERY_BROKER_URL
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
+CELERY_TASK_SERIALIZER = "json"
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_TIME_LIMIT = 5 * 60
+CELERY_TASK_ACKS_LATE = True  # a task of a crashed worker is run again
+CELERY_RESULT_EXPIRES = 60 * 60
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
+
+# Periodic tasks. beat copies them to the database, where the admin can edit them.
+CELERY_BEAT_SCHEDULE = {
+    "orders-cancel-unpaid": {
+        "task": "orders.cancel_unpaid_orders",
+        "schedule": crontab(minute="*/5"),
+    },
+    "orders-daily-sales-report": {
+        "task": "orders.daily_sales_report",
+        "schedule": crontab(hour=8, minute=0),
+    },
+    "cart-remind-abandoned": {
+        "task": "cart.remind_abandoned_carts",
+        "schedule": crontab(minute=0),
+    },
+    "catalog-report-low-stock": {
+        "task": "catalog.report_low_stock",
+        "schedule": crontab(hour=9, minute=0),
+    },
+    "reviews-remind-to-review": {
+        "task": "reviews.remind_to_review",
+        "schedule": crontab(hour=12, minute=0),
+    },
+    "notifications-delete-old": {
+        "task": "notifications.delete_old_notifications",
+        "schedule": crontab(hour=3, minute=0),
+    },
+    "payments-purge-failed": {
+        "task": "payments.purge_failed_payments",
+        "schedule": crontab(hour=3, minute=30),
+    },
+    "users-purge-unverified": {
+        "task": "users.purge_unverified_users",
+        "schedule": crontab(hour=4, minute=0),
+    },
+    "core-cleanup-sessions": {
+        "task": "core.cleanup_expired_sessions",
+        "schedule": crontab(hour=4, minute=30),
+    },
+}
 
 EMAIL_HOST = env("EMAIL_HOST", default="")
 EMAIL_PORT = env.int("EMAIL_PORT", default=587)

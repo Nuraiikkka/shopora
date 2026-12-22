@@ -7,8 +7,6 @@ waits until the first one commits, then sees the real remaining quantity.
 
 from decimal import Decimal
 
-from django.conf import settings
-from django.core.mail import send_mail
 from django.db import transaction
 from django.db.models import F
 from django.utils.translation import gettext as _
@@ -25,16 +23,17 @@ from apps.users.models import User
 
 from .models import Order, OrderItem, OrderStatus, OrderStatusHistory
 from .status import RELEASES_STOCK, can_transition
+from .tasks import send_order_confirmation
 
-
-def _send_confirmation(order_id: int, email: str) -> None:
-    send_mail(
-        subject=_("Order #%(id)s accepted") % {"id": order_id},
-        message=_("Thank you! Your order #%(id)s is waiting for payment.")
-        % {"id": order_id},
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[email],
-    )
+# Statuses the customer hears about by email. The payment has its own receipt.
+EMAIL_STATUSES = frozenset(
+    {
+        OrderStatus.SHIPPED,
+        OrderStatus.DELIVERED,
+        OrderStatus.CANCELLED,
+        OrderStatus.REFUNDED,
+    }
+)
 
 
 def create_order_from_cart(user: User, shipping: dict[str, str]) -> Order:
@@ -134,10 +133,11 @@ def _create_order(user: User, shipping: dict[str, str]) -> Order:
         _("New order #%(id)s") % {"id": order.pk},
         _("Your products were ordered."),
         NotificationKind.ORDER,
+        email=True,
     )
 
     # The mail goes out only if the whole transaction was committed.
-    transaction.on_commit(lambda: _send_confirmation(order.pk, user.email))
+    transaction.on_commit(lambda: send_order_confirmation.delay(order.pk))
     return order
 
 
@@ -168,6 +168,7 @@ def apply_transition(
         _("Order #%(id)s: %(status)s") % {"id": order.pk, "status": target},
         comment,
         NotificationKind.ORDER,
+        email=target in EMAIL_STATUSES,
     )
     return order
 
