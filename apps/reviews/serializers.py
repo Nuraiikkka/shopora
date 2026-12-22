@@ -1,5 +1,6 @@
 from typing import Any
 
+from django.db import transaction
 from django.db.models import QuerySet
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
@@ -11,6 +12,7 @@ from apps.notifications.services import notify
 
 from .models import Review
 from .services import has_received_product
+from .tasks import notify_seller_about_review
 
 
 class ReviewSerializer(serializers.ModelSerializer):
@@ -73,6 +75,7 @@ class CreateReviewSerializer(serializers.ModelSerializer):
             % {"product": product.name, "rating": review.rating},
             NotificationKind.REVIEW,
         )
+        transaction.on_commit(lambda: notify_seller_about_review.delay(review.pk))
         return review
 
 

@@ -145,8 +145,11 @@ def test_confirmation_email_is_sent_after_commit(
     put_in_cart(customer, phone, 1)
     with django_capture_on_commit_callbacks(execute=True):
         checkout(customer_client)
-    assert len(mail.outbox) == 1
-    assert mail.outbox[0].to == [customer.email]
+    to_customer = [m for m in mail.outbox if m.to == [customer.email]]
+    assert len(to_customer) == 1
+    assert "waiting for payment" in to_customer[0].body
+    # the seller is told about the new order and about the low stock
+    assert len(mail.outbox) == 3
 
 
 # ---------- failures roll everything back ----------
