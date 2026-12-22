@@ -17,6 +17,8 @@ from rest_framework.exceptions import ValidationError
 from apps.cart.models import CartItem
 from apps.catalog.models import Product, Stock
 from apps.core.exceptions import ConflictError
+from apps.notifications.models import NotificationKind
+from apps.notifications.services import notify, notify_many
 from apps.users.models import User
 
 from .models import Order, OrderItem, OrderStatus, OrderStatusHistory
@@ -103,6 +105,19 @@ def create_order_from_cart(user: User, shipping: dict[str, str]) -> Order:
     )
     CartItem.objects.filter(cart__user=user).delete()
 
+    notify(
+        user,
+        _("Order #%(id)s accepted") % {"id": order.pk},
+        _("Total: %(total)s. Please pay for it.") % {"total": total},
+        NotificationKind.ORDER,
+    )
+    notify_many(
+        {line.seller_id for line in lines},
+        _("New order #%(id)s") % {"id": order.pk},
+        _("Your products were ordered."),
+        NotificationKind.ORDER,
+    )
+
     # The mail goes out only if the whole transaction was committed.
     transaction.on_commit(lambda: _send_confirmation(order.pk, user.email))
     return order
@@ -130,6 +145,12 @@ def apply_transition(
     )
     order.status = target
     order.save(update_fields=["status", "updated_at"])
+    notify(
+        order.user_id,
+        _("Order #%(id)s: %(status)s") % {"id": order.pk, "status": target},
+        comment,
+        NotificationKind.ORDER,
+    )
     return order
 
 
