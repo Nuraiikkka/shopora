@@ -2,6 +2,8 @@ from django.db import transaction
 from django.utils.translation import gettext as _
 
 from apps.core.exceptions import ConflictError
+from apps.notifications.models import NotificationKind
+from apps.notifications.services import notify
 from apps.orders.models import Order, OrderStatus
 from apps.orders.services import apply_transition
 from apps.users.models import User
@@ -17,6 +19,12 @@ def pay_order(order_id: int, user: User, *, succeed: bool) -> Payment:
         raise ConflictError(_("Only a pending order can be paid."))
 
     if not succeed:
+        notify(
+            user,
+            _("Payment for order #%(id)s failed") % {"id": order.pk},
+            _("You can try again."),
+            NotificationKind.PAYMENT,
+        )
         return Payment.objects.create(
             order=order,
             amount=order.total_amount,
