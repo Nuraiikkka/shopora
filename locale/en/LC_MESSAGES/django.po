@@ -1,0 +1,418 @@
+# English translation of Shopora.
+msgid ""
+msgstr ""
+"Project-Id-Version: Shopora\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-22 12:00+0500\n"
+"Last-Translator: Shopora team\n"
+"Language-Team: en\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "cart"
+msgstr "cart"
+
+msgid "carts"
+msgstr "carts"
+
+msgid "quantity"
+msgstr "quantity"
+
+msgid "cart item"
+msgstr "cart item"
+
+msgid "cart items"
+msgstr "cart items"
+
+msgid "Only %(available)s in stock, %(existing)s in cart."
+msgstr "Only %(available)s in stock, %(existing)s in cart."
+
+msgid "Only %(available)s in stock."
+msgstr "Only %(available)s in stock."
+
+msgid "You left something in your cart"
+msgstr "You left something in your cart"
+
+msgid "Your cart is waiting. Finish the order before the goods are gone."
+msgstr "Your cart is waiting. Finish the order before the goods are gone."
+
+msgid "name"
+msgstr "name"
+
+msgid "name (Russian)"
+msgstr "name (Russian)"
+
+msgid "name (Kazakh)"
+msgstr "name (Kazakh)"
+
+msgid "description"
+msgstr "description"
+
+msgid "description (Russian)"
+msgstr "description (Russian)"
+
+msgid "description (Kazakh)"
+msgstr "description (Kazakh)"
+
+msgid "active"
+msgstr "active"
+
+msgid "category"
+msgstr "category"
+
+msgid "categories"
+msgstr "categories"
+
+msgid "price"
+msgstr "price"
+
+msgid "product"
+msgstr "product"
+
+msgid "products"
+msgstr "products"
+
+msgid "alt text"
+msgstr "alt text"
+
+msgid "main image"
+msgstr "main image"
+
+msgid "position"
+msgstr "position"
+
+msgid "product image"
+msgstr "product image"
+
+msgid "product images"
+msgstr "product images"
+
+msgid "low stock threshold"
+msgstr "low stock threshold"
+
+msgid "stock"
+msgstr "stock"
+
+msgid "A category with this name already exists here."
+msgstr "A category with this name already exists here."
+
+msgid "A category cannot be moved inside itself."
+msgstr "A category cannot be moved inside itself."
+
+msgid "Use a category id or \"root\"."
+msgstr "Use a category id or \"root\"."
+
+msgid "This category is not active."
+msgstr "This category is not active."
+
+msgid "Price must be greater than zero."
+msgstr "Price must be greater than zero."
+
+msgid "min_price cannot be greater than max_price."
+msgstr "min_price cannot be greater than max_price."
+
+msgid "Low stock: %(name)s"
+msgstr "Low stock: %(name)s"
+
+msgid "Only %(left)s left."
+msgstr "Only %(left)s left."
+
+msgid "%(count)s products are running low"
+msgstr "%(count)s products are running low"
+
+msgid "The category has products or subcategories."
+msgstr "The category has products or subcategories."
+
+msgid "The request conflicts with the current state."
+msgstr "The request conflicts with the current state."
+
+msgid "The resource is busy, please try again in a moment."
+msgstr "The resource is busy, please try again in a moment."
+
+msgid "Order"
+msgstr "Order"
+
+msgid "Payment"
+msgstr "Payment"
+
+msgid "Review"
+msgstr "Review"
+
+msgid "System"
+msgstr "System"
+
+msgid "kind"
+msgstr "kind"
+
+msgid "title"
+msgstr "title"
+
+msgid "body"
+msgstr "body"
+
+msgid "read"
+msgstr "read"
+
+msgid "notification"
+msgstr "notification"
+
+msgid "notifications"
+msgstr "notifications"
+
+msgid "Pending"
+msgstr "Pending"
+
+msgid "Paid"
+msgstr "Paid"
+
+msgid "Shipped"
+msgstr "Shipped"
+
+msgid "Delivered"
+msgstr "Delivered"
+
+msgid "Cancelled"
+msgstr "Cancelled"
+
+msgid "Refunded"
+msgstr "Refunded"
+
+msgid "status"
+msgstr "status"
+
+msgid "total"
+msgstr "total"
+
+msgid "recipient"
+msgstr "recipient"
+
+msgid "phone"
+msgstr "phone"
+
+msgid "city"
+msgstr "city"
+
+msgid "address"
+msgstr "address"
+
+msgid "note"
+msgstr "note"
+
+msgid "order"
+msgstr "order"
+
+msgid "orders"
+msgstr "orders"
+
+msgid "product name"
+msgstr "product name"
+
+msgid "unit price"
+msgstr "unit price"
+
+msgid "order item"
+msgstr "order item"
+
+msgid "order items"
+msgstr "order items"
+
+msgid "status change"
+msgstr "status change"
+
+msgid "status history"
+msgstr "status history"
+
+msgid "date_from cannot be later than date_to."
+msgstr "date_from cannot be later than date_to."
+
+msgid "min_total cannot be greater than max_total."
+msgstr "min_total cannot be greater than max_total."
+
+msgid "Your cart is empty."
+msgstr "Your cart is empty."
+
+msgid "Some items cannot be ordered."
+msgstr "Some items cannot be ordered."
+
+msgid "Order #%(id)s accepted"
+msgstr "Order #%(id)s accepted"
+
+msgid "Total: %(total)s. Please pay for it."
+msgstr "Total: %(total)s. Please pay for it."
+
+msgid "New order #%(id)s"
+msgstr "New order #%(id)s"
+
+msgid "Your products were ordered."
+msgstr "Your products were ordered."
+
+msgid "Cannot change status from %(current)s to %(target)s."
+msgstr "Cannot change status from %(current)s to %(target)s."
+
+msgid "Order #%(id)s: %(status)s"
+msgstr "Order #%(id)s: %(status)s"
+
+msgid "Thank you! Your order #%(id)s is waiting for payment."
+msgstr "Thank you! Your order #%(id)s is waiting for payment."
+
+msgid "Total: %(total)s"
+msgstr "Total: %(total)s"
+
+msgid "Sales report for %(day)s"
+msgstr "Sales report for %(day)s"
+
+msgid "Orders: %(orders)s\nRevenue: %(revenue)s\n\nTop products:\n%(top)s"
+msgstr "Orders: %(orders)s\nRevenue: %(revenue)s\n\nTop products:\n%(top)s"
+
+msgid "Succeeded"
+msgstr "Succeeded"
+
+msgid "Failed"
+msgstr "Failed"
+
+msgid "amount"
+msgstr "amount"
+
+msgid "payment"
+msgstr "payment"
+
+msgid "payments"
+msgstr "payments"
+
+msgid "Only a pending order can be paid."
+msgstr "Only a pending order can be paid."
+
+msgid "Payment for order #%(id)s failed"
+msgstr "Payment for order #%(id)s failed"
+
+msgid "You can try again."
+msgstr "You can try again."
+
+msgid "Only a succeeded payment can be refunded."
+msgstr "Only a succeeded payment can be refunded."
+
+msgid "Payment for order #%(id)s received"
+msgstr "Payment for order #%(id)s received"
+
+msgid "We received %(amount)s. Transaction: %(tx)s."
+msgstr "We received %(amount)s. Transaction: %(tx)s."
+
+msgid "rating"
+msgstr "rating"
+
+msgid "text"
+msgstr "text"
+
+msgid "review"
+msgstr "review"
+
+msgid "reviews"
+msgstr "reviews"
+
+msgid "You can review only products you have received."
+msgstr "You can review only products you have received."
+
+msgid "You have already reviewed this product."
+msgstr "You have already reviewed this product."
+
+msgid "New review"
+msgstr "New review"
+
+msgid "%(product)s got %(rating)s/5."
+msgstr "%(product)s got %(rating)s/5."
+
+msgid "How was %(product)s?"
+msgstr "How was %(product)s?"
+
+msgid "Please leave a review, it helps other buyers."
+msgstr "Please leave a review, it helps other buyers."
+
+msgid "Personal info"
+msgstr "Personal info"
+
+msgid "Access"
+msgstr "Access"
+
+msgid "Dates"
+msgstr "Dates"
+
+msgid "Customer"
+msgstr "Customer"
+
+msgid "Seller"
+msgstr "Seller"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "email"
+msgstr "email"
+
+msgid "first name"
+msgstr "first name"
+
+msgid "last name"
+msgstr "last name"
+
+msgid "role"
+msgstr "role"
+
+msgid "staff"
+msgstr "staff"
+
+msgid "email verified"
+msgstr "email verified"
+
+msgid "user"
+msgstr "user"
+
+msgid "users"
+msgstr "users"
+
+msgid "Invalid phone number"
+msgstr "Invalid phone number"
+
+msgid "language"
+msgstr "language"
+
+msgid "profile"
+msgstr "profile"
+
+msgid "profiles"
+msgstr "profiles"
+
+msgid "This email is already registered."
+msgstr "This email is already registered."
+
+msgid "Passwords do not match."
+msgstr "Passwords do not match."
+
+msgid "Invalid email or code."
+msgstr "Invalid email or code."
+
+msgid "Email is not verified."
+msgstr "Email is not verified."
+
+msgid "Token is blacklisted"
+msgstr "Token is blacklisted"
+
+msgid "Wrong password."
+msgstr "Wrong password."
+
+msgid "Your Shopora confirmation code"
+msgstr "Your Shopora confirmation code"
+
+msgid "Your code is %(code)s. It is valid for %(minutes)s minutes."
+msgstr "Your code is %(code)s. It is valid for %(minutes)s minutes."
+
+msgid "Email verified."
+msgstr "Email verified."
+
+msgid "If the account exists, a code was sent."
+msgstr "If the account exists, a code was sent."
+
+msgid "Password changed."
+msgstr "Password changed."

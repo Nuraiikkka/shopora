@@ -1,0 +1,418 @@
+# Kazakh translation of Shopora.
+msgid ""
+msgstr ""
+"Project-Id-Version: Shopora\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-22 12:00+0500\n"
+"Last-Translator: Shopora team\n"
+"Language-Team: kk\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "cart"
+msgstr "себет"
+
+msgid "carts"
+msgstr "себеттер"
+
+msgid "quantity"
+msgstr "саны"
+
+msgid "cart item"
+msgstr "себет позициясы"
+
+msgid "cart items"
+msgstr "себет позициялары"
+
+msgid "Only %(available)s in stock, %(existing)s in cart."
+msgstr "Қоймада тек %(available)s бар, себетте %(existing)s бар."
+
+msgid "Only %(available)s in stock."
+msgstr "Қоймада тек %(available)s бар."
+
+msgid "You left something in your cart"
+msgstr "Сіз себетте тауар қалдырдыңыз"
+
+msgid "Your cart is waiting. Finish the order before the goods are gone."
+msgstr "Себетіңіз күтіп тұр. Тауар таусылмай тұрып тапсырысты рәсімдеңіз."
+
+msgid "name"
+msgstr "атауы"
+
+msgid "name (Russian)"
+msgstr "атауы (орысша)"
+
+msgid "name (Kazakh)"
+msgstr "атауы (қазақша)"
+
+msgid "description"
+msgstr "сипаттамасы"
+
+msgid "description (Russian)"
+msgstr "сипаттамасы (орысша)"
+
+msgid "description (Kazakh)"
+msgstr "сипаттамасы (қазақша)"
+
+msgid "active"
+msgstr "белсенді"
+
+msgid "category"
+msgstr "санат"
+
+msgid "categories"
+msgstr "санаттар"
+
+msgid "price"
+msgstr "бағасы"
+
+msgid "product"
+msgstr "тауар"
+
+msgid "products"
+msgstr "тауарлар"
+
+msgid "alt text"
+msgstr "балама мәтін"
+
+msgid "main image"
+msgstr "негізгі сурет"
+
+msgid "position"
+msgstr "реті"
+
+msgid "product image"
+msgstr "тауар суреті"
+
+msgid "product images"
+msgstr "тауар суреттері"
+
+msgid "low stock threshold"
+msgstr "қалдықтың төмен шегі"
+
+msgid "stock"
+msgstr "қалдық"
+
+msgid "A category with this name already exists here."
+msgstr "Мұнда мұндай атаумен санат бар."
+
+msgid "A category cannot be moved inside itself."
+msgstr "Санатты өзінің ішіне көшіруге болмайды."
+
+msgid "Use a category id or \"root\"."
+msgstr "Санат id-ін немесе \"root\" көрсетіңіз."
+
+msgid "This category is not active."
+msgstr "Бұл санат белсенді емес."
+
+msgid "Price must be greater than zero."
+msgstr "Баға нөлден үлкен болуы керек."
+
+msgid "min_price cannot be greater than max_price."
+msgstr "min_price max_price-тан үлкен болмауы керек."
+
+msgid "Low stock: %(name)s"
+msgstr "Қалдық аз: %(name)s"
+
+msgid "Only %(left)s left."
+msgstr "Тек %(left)s қалды."
+
+msgid "%(count)s products are running low"
+msgstr "Таусылып бара жатқан тауарлар: %(count)s"
+
+msgid "The category has products or subcategories."
+msgstr "Санатта тауарлар немесе ішкі санаттар бар."
+
+msgid "The request conflicts with the current state."
+msgstr "Сұраныс ағымдағы күйге қайшы келеді."
+
+msgid "The resource is busy, please try again in a moment."
+msgstr "Ресурс бос емес, біраздан кейін қайталаңыз."
+
+msgid "Order"
+msgstr "Тапсырыс"
+
+msgid "Payment"
+msgstr "Төлем"
+
+msgid "Review"
+msgstr "Пікір"
+
+msgid "System"
+msgstr "Жүйелік"
+
+msgid "kind"
+msgstr "түрі"
+
+msgid "title"
+msgstr "тақырыбы"
+
+msgid "body"
+msgstr "мәтіні"
+
+msgid "read"
+msgstr "оқылды"
+
+msgid "notification"
+msgstr "хабарландыру"
+
+msgid "notifications"
+msgstr "хабарландырулар"
+
+msgid "Pending"
+msgstr "Төлем күтілуде"
+
+msgid "Paid"
+msgstr "Төленді"
+
+msgid "Shipped"
+msgstr "Жөнелтілді"
+
+msgid "Delivered"
+msgstr "Жеткізілді"
+
+msgid "Cancelled"
+msgstr "Бас тартылды"
+
+msgid "Refunded"
+msgstr "Қайтарылды"
+
+msgid "status"
+msgstr "күйі"
+
+msgid "total"
+msgstr "жиыны"
+
+msgid "recipient"
+msgstr "алушы"
+
+msgid "phone"
+msgstr "телефон"
+
+msgid "city"
+msgstr "қала"
+
+msgid "address"
+msgstr "мекенжай"
+
+msgid "note"
+msgstr "ескертпе"
+
+msgid "order"
+msgstr "тапсырыс"
+
+msgid "orders"
+msgstr "тапсырыстар"
+
+msgid "product name"
+msgstr "тауар атауы"
+
+msgid "unit price"
+msgstr "бір данасының бағасы"
+
+msgid "order item"
+msgstr "тапсырыс позициясы"
+
+msgid "order items"
+msgstr "тапсырыс позициялары"
+
+msgid "status change"
+msgstr "күйдің өзгеруі"
+
+msgid "status history"
+msgstr "күй тарихы"
+
+msgid "date_from cannot be later than date_to."
+msgstr "date_from date_to-дан кеш болмауы керек."
+
+msgid "min_total cannot be greater than max_total."
+msgstr "min_total max_total-дан үлкен болмауы керек."
+
+msgid "Your cart is empty."
+msgstr "Себетіңіз бос."
+
+msgid "Some items cannot be ordered."
+msgstr "Кейбір тауарларға тапсырыс беру мүмкін емес."
+
+msgid "Order #%(id)s accepted"
+msgstr "№%(id)s тапсырыс қабылданды"
+
+msgid "Total: %(total)s. Please pay for it."
+msgstr "Жиыны: %(total)s. Тапсырысты төлеңіз."
+
+msgid "New order #%(id)s"
+msgstr "Жаңа тапсырыс №%(id)s"
+
+msgid "Your products were ordered."
+msgstr "Сіздің тауарларыңызға тапсырыс берілді."
+
+msgid "Cannot change status from %(current)s to %(target)s."
+msgstr "Күйді %(current)s күйінен %(target)s күйіне өзгертуге болмайды."
+
+msgid "Order #%(id)s: %(status)s"
+msgstr "№%(id)s тапсырыс: %(status)s"
+
+msgid "Thank you! Your order #%(id)s is waiting for payment."
+msgstr "Рахмет! №%(id)s тапсырысыңыз төлемді күтіп тұр."
+
+msgid "Total: %(total)s"
+msgstr "Жиыны: %(total)s"
+
+msgid "Sales report for %(day)s"
+msgstr "%(day)s күнгі сатылым есебі"
+
+msgid "Orders: %(orders)s\nRevenue: %(revenue)s\n\nTop products:\n%(top)s"
+msgstr "Тапсырыс саны: %(orders)s\nТабыс: %(revenue)s\n\nЕң жақсы тауарлар:\n%(top)s"
+
+msgid "Succeeded"
+msgstr "Сәтті"
+
+msgid "Failed"
+msgstr "Сәтсіз"
+
+msgid "amount"
+msgstr "сомасы"
+
+msgid "payment"
+msgstr "төлем"
+
+msgid "payments"
+msgstr "төлемдер"
+
+msgid "Only a pending order can be paid."
+msgstr "Тек төлем күтіп тұрған тапсырысты төлеуге болады."
+
+msgid "Payment for order #%(id)s failed"
+msgstr "№%(id)s тапсырыстың төлемі өтпеді"
+
+msgid "You can try again."
+msgstr "Қайталап көруге болады."
+
+msgid "Only a succeeded payment can be refunded."
+msgstr "Тек сәтті төлемді қайтаруға болады."
+
+msgid "Payment for order #%(id)s received"
+msgstr "№%(id)s тапсырыстың төлемі алынды"
+
+msgid "We received %(amount)s. Transaction: %(tx)s."
+msgstr "Біз %(amount)s алдық. Транзакция: %(tx)s."
+
+msgid "rating"
+msgstr "бағасы"
+
+msgid "text"
+msgstr "мәтіні"
+
+msgid "review"
+msgstr "пікір"
+
+msgid "reviews"
+msgstr "пікірлер"
+
+msgid "You can review only products you have received."
+msgstr "Тек алған тауарыңызға пікір қалдыра аласыз."
+
+msgid "You have already reviewed this product."
+msgstr "Сіз бұл тауарға пікір қалдырғансыз."
+
+msgid "New review"
+msgstr "Жаңа пікір"
+
+msgid "%(product)s got %(rating)s/5."
+msgstr "%(product)s %(rating)s/5 баға алды."
+
+msgid "How was %(product)s?"
+msgstr "%(product)s қалай болды?"
+
+msgid "Please leave a review, it helps other buyers."
+msgstr "Пікір қалдырыңыз, бұл басқа сатып алушыларға көмектеседі."
+
+msgid "Personal info"
+msgstr "Жеке деректер"
+
+msgid "Access"
+msgstr "Қолжетімділік"
+
+msgid "Dates"
+msgstr "Күндер"
+
+msgid "Customer"
+msgstr "Сатып алушы"
+
+msgid "Seller"
+msgstr "Сатушы"
+
+msgid "Admin"
+msgstr "Әкімші"
+
+msgid "email"
+msgstr "электрондық пошта"
+
+msgid "first name"
+msgstr "аты"
+
+msgid "last name"
+msgstr "тегі"
+
+msgid "role"
+msgstr "рөлі"
+
+msgid "staff"
+msgstr "қызметкер"
+
+msgid "email verified"
+msgstr "пошта расталды"
+
+msgid "user"
+msgstr "пайдаланушы"
+
+msgid "users"
+msgstr "пайдаланушылар"
+
+msgid "Invalid phone number"
+msgstr "Телефон нөмірі қате"
+
+msgid "language"
+msgstr "тіл"
+
+msgid "profile"
+msgstr "профиль"
+
+msgid "profiles"
+msgstr "профильдер"
+
+msgid "This email is already registered."
+msgstr "Бұл пошта тіркелген."
+
+msgid "Passwords do not match."
+msgstr "Құпиясөздер сәйкес келмейді."
+
+msgid "Invalid email or code."
+msgstr "Пошта немесе код қате."
+
+msgid "Email is not verified."
+msgstr "Пошта расталмаған."
+
+msgid "Token is blacklisted"
+msgstr "Токен күшін жойған"
+
+msgid "Wrong password."
+msgstr "Құпиясөз қате."
+
+msgid "Your Shopora confirmation code"
+msgstr "Shopora растау коды"
+
+msgid "Your code is %(code)s. It is valid for %(minutes)s minutes."
+msgstr "Сіздің кодыңыз: %(code)s. Ол %(minutes)s минут жарамды."
+
+msgid "Email verified."
+msgstr "Пошта расталды."
+
+msgid "If the account exists, a code was sent."
+msgstr "Егер аккаунт бар болса, код жіберілді."
+
+msgid "Password changed."
+msgstr "Құпиясөз өзгертілді."
