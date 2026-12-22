@@ -32,6 +32,7 @@ class VisiblePaymentsMixin:
 class PayOrderView(generics.CreateAPIView):
     serializer_class = PayOrderSerializer
     permission_classes = [IsPaymentCustomer]
+    throttle_scope = "payment"
 
     def get_serializer_context(self) -> dict[str, Any]:
         context = super().get_serializer_context()

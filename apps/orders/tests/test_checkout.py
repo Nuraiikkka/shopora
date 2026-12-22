@@ -259,3 +259,45 @@ def test_two_buyers_cannot_take_the_last_item(
     product.stock.refresh_from_db()
     assert product.stock.quantity == 0
     assert Order.objects.count() == 1
+
+
+# ---------- Redis locks around checkout ----------
+
+
+def test_checkout_asks_for_user_and_product_locks(
+    customer_client: APIClient,
+    customer: User,
+    phone: Product,
+    case: Product,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    taken: list[list[str]] = []
+    from contextlib import nullcontext
+
+    from apps.orders import services
+
+    monkeypatch.setattr(
+        services, "multi_lock", lambda names: taken.append(names) or nullcontext()
+    )
+    put_in_cart(customer, phone, 1)
+    put_in_cart(customer, case, 1)
+
+    assert checkout(customer_client).status_code == 201
+    assert taken == [
+        [f"checkout:user:{customer.pk}", f"stock:{phone.pk}", f"stock:{case.pk}"]
+    ]
+
+
+def test_busy_product_lock_gives_conflict_and_changes_nothing(
+    customer_client: APIClient, customer: User, phone: Product, settings: Any
+) -> None:
+    from apps.core.locks import distributed_lock
+
+    settings.LOCK_WAIT_SECONDS = 0
+    put_in_cart(customer, phone, 1)
+    with distributed_lock(f"stock:{phone.pk}"):
+        response = checkout(customer_client)
+    assert response.status_code == 409
+    assert Order.objects.count() == 0
+    phone.stock.refresh_from_db()
+    assert phone.stock.quantity == 5

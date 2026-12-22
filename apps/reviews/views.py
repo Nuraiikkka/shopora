@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.db.models import QuerySet
 from django.shortcuts import get_object_or_404
 from rest_framework import generics
@@ -6,6 +8,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 
 from apps.catalog.models import Product
+from apps.core.decorators import cache_response
 from apps.core.mixins import QueryFilterMixin
 
 from .models import Review
@@ -28,6 +31,10 @@ class ReviewListView(QueryFilterMixin, generics.ListAPIView):
     filter_serializer_class = ReviewFilterSerializer
     queryset = reviews_with_relations.filter(product__is_active=True)
 
+    @cache_response("reviews")
+    def get(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        return super().get(request, *args, **kwargs)
+
 
 class MyReviewListView(generics.ListAPIView):
     serializer_class = ReviewSerializer
@@ -46,6 +53,7 @@ class ReviewDetailView(generics.RetrieveAPIView):
 class ReviewCreateView(generics.CreateAPIView):
     serializer_class = CreateReviewSerializer
     permission_classes = [IsReviewCustomer]
+    throttle_scope = "review"
 
 
 class ReviewUpdateView(generics.UpdateAPIView):
@@ -64,6 +72,7 @@ class ProductRatingView(generics.GenericAPIView):
     serializer_class = RatingSummarySerializer
     permission_classes = [AllowAny]
 
+    @cache_response("reviews")
     def get(self, request: Request, product_id: int) -> Response:
         get_object_or_404(Product, pk=product_id, is_active=True)
         return Response(self.get_serializer(rating_summary(product_id)).data)
