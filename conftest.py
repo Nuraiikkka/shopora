@@ -6,10 +6,19 @@ import pytest
 from django.core.cache import cache
 from rest_framework.test import APIClient
 
+from apps.cart.models import Cart, CartItem
 from apps.catalog.models import Category, Product, Stock
+from apps.orders.models import Order
+from apps.orders.services import create_order_from_cart
 from apps.users.models import Profile, Role, User
 
 PASSWORD = "Str0ng-pass-123"
+SHIPPING = {
+    "shipping_name": "Aigerim S.",
+    "shipping_phone": "+77001112233",
+    "shipping_city": "Almaty",
+    "shipping_address": "Abay Ave 1, apt 5",
+}
 
 
 @pytest.fixture(autouse=True)
@@ -96,5 +105,18 @@ def make_product(db: Any) -> Callable[..., Product]:
         )
         Stock.objects.create(product=product, quantity=quantity)
         return product
+
+    return factory
+
+
+@pytest.fixture
+def place_order(db: Any) -> Callable[..., Order]:
+    """Puts products into the cart of ``user`` and checks out through the service."""
+
+    def factory(user: User, items: list[tuple[Product, int]]) -> Order:
+        cart, _created = Cart.objects.get_or_create(user=user)
+        for product, quantity in items:
+            CartItem.objects.create(cart=cart, product=product, quantity=quantity)
+        return create_order_from_cart(user, dict(SHIPPING))
 
     return factory

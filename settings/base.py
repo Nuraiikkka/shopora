@@ -24,7 +24,14 @@ THIRD_PARTY_APPS = [
     "django_celery_beat",
 ]
 
-LOCAL_APPS = ["apps.core", "apps.users", "apps.catalog", "apps.cart"]
+LOCAL_APPS = [
+    "apps.core",
+    "apps.users",
+    "apps.catalog",
+    "apps.cart",
+    "apps.orders",
+    "apps.payments",
+]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
