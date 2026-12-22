@@ -6,6 +6,7 @@ from django.db.models import Q, QuerySet
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
+from apps.core.i18n import LocalizedField, localized
 from apps.core.serializers import BaseFilterSerializer
 
 from .models import Category, Product, ProductImage, Stock
@@ -15,6 +16,8 @@ from .utils import get_descendant_ids
 
 
 class CategoryListSerializer(serializers.ModelSerializer):
+    name = LocalizedField()
+
     class Meta:
         model = Category
         fields = ["id", "name", "slug", "parent"]
@@ -22,6 +25,8 @@ class CategoryListSerializer(serializers.ModelSerializer):
 
 
 class ChildCategorySerializer(serializers.ModelSerializer):
+    name = LocalizedField()
+
     class Meta:
         model = Category
         fields = ["id", "name", "slug"]
@@ -29,6 +34,8 @@ class ChildCategorySerializer(serializers.ModelSerializer):
 
 
 class CategoryDetailSerializer(serializers.ModelSerializer):
+    name = LocalizedField()
+    description = LocalizedField()
     children = ChildCategorySerializer(many=True, read_only=True)
 
     class Meta:
@@ -40,7 +47,18 @@ class CategoryDetailSerializer(serializers.ModelSerializer):
 class CategoryCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ["id", "name", "slug", "parent", "description", "is_active"]
+        fields = [
+            "id",
+            "name",
+            "name_ru",
+            "name_kk",
+            "slug",
+            "parent",
+            "description",
+            "description_ru",
+            "description_kk",
+            "is_active",
+        ]
         read_only_fields = ["id", "slug"]
         extra_kwargs = {"name": {"validators": []}}
 
@@ -58,7 +76,18 @@ class CategoryCreateSerializer(serializers.ModelSerializer):
 class CategoryUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ["id", "name", "slug", "parent", "description", "is_active"]
+        fields = [
+            "id",
+            "name",
+            "name_ru",
+            "name_kk",
+            "slug",
+            "parent",
+            "description",
+            "description_ru",
+            "description_kk",
+            "is_active",
+        ]
         read_only_fields = ["id", "slug"]
         extra_kwargs = {"name": {"validators": []}}
 
@@ -119,7 +148,8 @@ class ProductImageSerializer(serializers.ModelSerializer):
 
 
 class ProductListSerializer(serializers.ModelSerializer):
-    category = serializers.CharField(source="category.name", read_only=True)
+    name = LocalizedField()
+    category = serializers.SerializerMethodField()
     category_id = serializers.IntegerField(read_only=True)
     main_image = serializers.SerializerMethodField()
     in_stock = serializers.SerializerMethodField()
@@ -138,6 +168,9 @@ class ProductListSerializer(serializers.ModelSerializer):
             "in_stock",
         ]
         read_only_fields = fields
+
+    def get_category(self, obj: Product) -> str:
+        return localized(obj.category, "name")
 
     def get_main_image(self, obj: Product) -> str | None:
         images = getattr(obj, "main_images", [])
@@ -162,6 +195,8 @@ class StockSerializer(serializers.ModelSerializer):
 
 
 class ProductDetailSerializer(serializers.ModelSerializer):
+    name = LocalizedField()
+    description = LocalizedField()
     category = CategoryListSerializer(read_only=True)
     images = ProductImageSerializer(many=True, read_only=True)
     stock = StockSerializer(read_only=True)
@@ -185,8 +220,12 @@ class ProductDetailSerializer(serializers.ModelSerializer):
 
 
 class SellerProductListSerializer(serializers.ModelSerializer):
-    category = serializers.CharField(source="category.name", read_only=True)
+    name = LocalizedField()
+    category = serializers.SerializerMethodField()
     quantity = serializers.IntegerField(source="stock.quantity", read_only=True)
+
+    def get_category(self, obj: Product) -> str:
+        return localized(obj.category, "name")
 
     class Meta:
         model = Product
@@ -223,8 +262,12 @@ class ProductCreateSerializer(serializers.ModelSerializer):
         fields = [
             "id",
             "name",
+            "name_ru",
+            "name_kk",
             "slug",
             "description",
+            "description_ru",
+            "description_kk",
             "category",
             "price",
             "is_active",
@@ -251,7 +294,19 @@ class ProductCreateSerializer(serializers.ModelSerializer):
 class ProductUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
-        fields = ["id", "name", "slug", "description", "category", "price", "is_active"]
+        fields = [
+            "id",
+            "name",
+            "name_ru",
+            "name_kk",
+            "slug",
+            "description",
+            "description_ru",
+            "description_kk",
+            "category",
+            "price",
+            "is_active",
+        ]
         read_only_fields = ["id", "slug"]
 
     def validate_category(self, value: Category) -> Category:
@@ -326,7 +381,10 @@ class ProductFilterSerializer(BaseFilterSerializer):
         if "search" in params:
             term = params["search"]
             queryset = queryset.filter(
-                Q(name__icontains=term) | Q(description__icontains=term)
+                Q(name__icontains=term)
+                | Q(name_ru__icontains=term)
+                | Q(name_kk__icontains=term)
+                | Q(description__icontains=term)
             )
         return queryset.order_by(params["ordering"], "id")
 

@@ -1,0 +1,418 @@
+# Russian translation of Shopora.
+msgid ""
+msgstr ""
+"Project-Id-Version: Shopora\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-22 12:00+0500\n"
+"Last-Translator: Shopora team\n"
+"Language-Team: ru\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "cart"
+msgstr "корзина"
+
+msgid "carts"
+msgstr "корзины"
+
+msgid "quantity"
+msgstr "количество"
+
+msgid "cart item"
+msgstr "позиция корзины"
+
+msgid "cart items"
+msgstr "позиции корзины"
+
+msgid "Only %(available)s in stock, %(existing)s in cart."
+msgstr "В наличии только %(available)s, в корзине уже %(existing)s."
+
+msgid "Only %(available)s in stock."
+msgstr "В наличии только %(available)s."
+
+msgid "You left something in your cart"
+msgstr "Вы оставили товары в корзине"
+
+msgid "Your cart is waiting. Finish the order before the goods are gone."
+msgstr "Ваша корзина ждёт. Оформите заказ, пока товары не закончились."
+
+msgid "name"
+msgstr "название"
+
+msgid "name (Russian)"
+msgstr "название (русский)"
+
+msgid "name (Kazakh)"
+msgstr "название (казахский)"
+
+msgid "description"
+msgstr "описание"
+
+msgid "description (Russian)"
+msgstr "описание (русский)"
+
+msgid "description (Kazakh)"
+msgstr "описание (казахский)"
+
+msgid "active"
+msgstr "активен"
+
+msgid "category"
+msgstr "категория"
+
+msgid "categories"
+msgstr "категории"
+
+msgid "price"
+msgstr "цена"
+
+msgid "product"
+msgstr "товар"
+
+msgid "products"
+msgstr "товары"
+
+msgid "alt text"
+msgstr "альтернативный текст"
+
+msgid "main image"
+msgstr "главное изображение"
+
+msgid "position"
+msgstr "позиция"
+
+msgid "product image"
+msgstr "изображение товара"
+
+msgid "product images"
+msgstr "изображения товаров"
+
+msgid "low stock threshold"
+msgstr "порог малого остатка"
+
+msgid "stock"
+msgstr "остаток"
+
+msgid "A category with this name already exists here."
+msgstr "Категория с таким названием здесь уже есть."
+
+msgid "A category cannot be moved inside itself."
+msgstr "Категорию нельзя переместить внутрь самой себя."
+
+msgid "Use a category id or \"root\"."
+msgstr "Укажите id категории или \"root\"."
+
+msgid "This category is not active."
+msgstr "Эта категория не активна."
+
+msgid "Price must be greater than zero."
+msgstr "Цена должна быть больше нуля."
+
+msgid "min_price cannot be greater than max_price."
+msgstr "min_price не может быть больше max_price."
+
+msgid "Low stock: %(name)s"
+msgstr "Мало на складе: %(name)s"
+
+msgid "Only %(left)s left."
+msgstr "Осталось только %(left)s."
+
+msgid "%(count)s products are running low"
+msgstr "Товаров, которые заканчиваются: %(count)s"
+
+msgid "The category has products or subcategories."
+msgstr "В категории есть товары или подкатегории."
+
+msgid "The request conflicts with the current state."
+msgstr "Запрос противоречит текущему состоянию."
+
+msgid "The resource is busy, please try again in a moment."
+msgstr "Ресурс занят, повторите запрос через мгновение."
+
+msgid "Order"
+msgstr "Заказ"
+
+msgid "Payment"
+msgstr "Платёж"
+
+msgid "Review"
+msgstr "Отзыв"
+
+msgid "System"
+msgstr "Системное"
+
+msgid "kind"
+msgstr "тип"
+
+msgid "title"
+msgstr "заголовок"
+
+msgid "body"
+msgstr "текст"
+
+msgid "read"
+msgstr "прочитано"
+
+msgid "notification"
+msgstr "уведомление"
+
+msgid "notifications"
+msgstr "уведомления"
+
+msgid "Pending"
+msgstr "Ожидает оплаты"
+
+msgid "Paid"
+msgstr "Оплачен"
+
+msgid "Shipped"
+msgstr "Отправлен"
+
+msgid "Delivered"
+msgstr "Доставлен"
+
+msgid "Cancelled"
+msgstr "Отменён"
+
+msgid "Refunded"
+msgstr "Возвращён"
+
+msgid "status"
+msgstr "статус"
+
+msgid "total"
+msgstr "итого"
+
+msgid "recipient"
+msgstr "получатель"
+
+msgid "phone"
+msgstr "телефон"
+
+msgid "city"
+msgstr "город"
+
+msgid "address"
+msgstr "адрес"
+
+msgid "note"
+msgstr "комментарий"
+
+msgid "order"
+msgstr "заказ"
+
+msgid "orders"
+msgstr "заказы"
+
+msgid "product name"
+msgstr "название товара"
+
+msgid "unit price"
+msgstr "цена за штуку"
+
+msgid "order item"
+msgstr "позиция заказа"
+
+msgid "order items"
+msgstr "позиции заказа"
+
+msgid "status change"
+msgstr "смена статуса"
+
+msgid "status history"
+msgstr "история статусов"
+
+msgid "date_from cannot be later than date_to."
+msgstr "date_from не может быть позже date_to."
+
+msgid "min_total cannot be greater than max_total."
+msgstr "min_total не может быть больше max_total."
+
+msgid "Your cart is empty."
+msgstr "Ваша корзина пуста."
+
+msgid "Some items cannot be ordered."
+msgstr "Некоторые товары нельзя заказать."
+
+msgid "Order #%(id)s accepted"
+msgstr "Заказ №%(id)s принят"
+
+msgid "Total: %(total)s. Please pay for it."
+msgstr "Итого: %(total)s. Пожалуйста, оплатите заказ."
+
+msgid "New order #%(id)s"
+msgstr "Новый заказ №%(id)s"
+
+msgid "Your products were ordered."
+msgstr "Ваши товары заказали."
+
+msgid "Cannot change status from %(current)s to %(target)s."
+msgstr "Нельзя сменить статус с %(current)s на %(target)s."
+
+msgid "Order #%(id)s: %(status)s"
+msgstr "Заказ №%(id)s: %(status)s"
+
+msgid "Thank you! Your order #%(id)s is waiting for payment."
+msgstr "Спасибо! Ваш заказ №%(id)s ждёт оплаты."
+
+msgid "Total: %(total)s"
+msgstr "Итого: %(total)s"
+
+msgid "Sales report for %(day)s"
+msgstr "Отчёт о продажах за %(day)s"
+
+msgid "Orders: %(orders)s\nRevenue: %(revenue)s\n\nTop products:\n%(top)s"
+msgstr "Заказов: %(orders)s\nВыручка: %(revenue)s\n\nЛучшие товары:\n%(top)s"
+
+msgid "Succeeded"
+msgstr "Успешно"
+
+msgid "Failed"
+msgstr "Неудачно"
+
+msgid "amount"
+msgstr "сумма"
+
+msgid "payment"
+msgstr "платёж"
+
+msgid "payments"
+msgstr "платежи"
+
+msgid "Only a pending order can be paid."
+msgstr "Оплатить можно только заказ, ожидающий оплаты."
+
+msgid "Payment for order #%(id)s failed"
+msgstr "Оплата заказа №%(id)s не прошла"
+
+msgid "You can try again."
+msgstr "Можно попробовать ещё раз."
+
+msgid "Only a succeeded payment can be refunded."
+msgstr "Вернуть можно только успешный платёж."
+
+msgid "Payment for order #%(id)s received"
+msgstr "Оплата заказа №%(id)s получена"
+
+msgid "We received %(amount)s. Transaction: %(tx)s."
+msgstr "Мы получили %(amount)s. Транзакция: %(tx)s."
+
+msgid "rating"
+msgstr "оценка"
+
+msgid "text"
+msgstr "текст"
+
+msgid "review"
+msgstr "отзыв"
+
+msgid "reviews"
+msgstr "отзывы"
+
+msgid "You can review only products you have received."
+msgstr "Оставить отзыв можно только на товар, который вы получили."
+
+msgid "You have already reviewed this product."
+msgstr "Вы уже оставили отзыв на этот товар."
+
+msgid "New review"
+msgstr "Новый отзыв"
+
+msgid "%(product)s got %(rating)s/5."
+msgstr "%(product)s получил оценку %(rating)s/5."
+
+msgid "How was %(product)s?"
+msgstr "Как вам %(product)s?"
+
+msgid "Please leave a review, it helps other buyers."
+msgstr "Пожалуйста, оставьте отзыв, это поможет другим покупателям."
+
+msgid "Personal info"
+msgstr "Личные данные"
+
+msgid "Access"
+msgstr "Доступ"
+
+msgid "Dates"
+msgstr "Даты"
+
+msgid "Customer"
+msgstr "Покупатель"
+
+msgid "Seller"
+msgstr "Продавец"
+
+msgid "Admin"
+msgstr "Администратор"
+
+msgid "email"
+msgstr "электронная почта"
+
+msgid "first name"
+msgstr "имя"
+
+msgid "last name"
+msgstr "фамилия"
+
+msgid "role"
+msgstr "роль"
+
+msgid "staff"
+msgstr "сотрудник"
+
+msgid "email verified"
+msgstr "почта подтверждена"
+
+msgid "user"
+msgstr "пользователь"
+
+msgid "users"
+msgstr "пользователи"
+
+msgid "Invalid phone number"
+msgstr "Неверный номер телефона"
+
+msgid "language"
+msgstr "язык"
+
+msgid "profile"
+msgstr "профиль"
+
+msgid "profiles"
+msgstr "профили"
+
+msgid "This email is already registered."
+msgstr "Эта почта уже зарегистрирована."
+
+msgid "Passwords do not match."
+msgstr "Пароли не совпадают."
+
+msgid "Invalid email or code."
+msgstr "Неверная почта или код."
+
+msgid "Email is not verified."
+msgstr "Почта не подтверждена."
+
+msgid "Token is blacklisted"
+msgstr "Токен отозван"
+
+msgid "Wrong password."
+msgstr "Неверный пароль."
+
+msgid "Your Shopora confirmation code"
+msgstr "Ваш код подтверждения Shopora"
+
+msgid "Your code is %(code)s. It is valid for %(minutes)s minutes."
+msgstr "Ваш код: %(code)s. Он действует %(minutes)s мин."
+
+msgid "Email verified."
+msgstr "Почта подтверждена."
+
+msgid "If the account exists, a code was sent."
+msgstr "Если аккаунт существует, код отправлен."
+
+msgid "Password changed."
+msgstr "Пароль изменён."
