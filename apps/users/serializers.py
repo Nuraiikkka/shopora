@@ -10,16 +10,19 @@ from rest_framework_simplejwt.serializers import (
     TokenObtainPairSerializer,
     TokenRefreshSerializer,
 )
-from rest_framework_simplejwt.token_blacklist.models import (
-    BlacklistedToken,
-    OutstandingToken,
-)
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from apps.core.serializers import BaseFilterSerializer
 
+from .language import set_user_language
 from .models import Profile, Role, User
 from .otp import send_otp_email, verify_otp
+from .tokens import (
+    blacklist_token,
+    current_version,
+    is_revoked,
+    revoke_all_tokens,
+)
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -98,6 +101,7 @@ class LoginSerializer(TokenObtainPairSerializer):
     def get_token(cls, user: User) -> Any:
         token = super().get_token(user)
         token["role"] = user.role
+        token["ver"] = current_version(user.pk)
         token["email"] = user.email
         return token
 
@@ -112,7 +116,15 @@ class LoginSerializer(TokenObtainPairSerializer):
 
 
 class RefreshSerializer(TokenRefreshSerializer):
-    """Own serializer for the refresh endpoint."""
+    """Refresh with rotation. The used refresh token goes to the Redis blacklist."""
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, str]:
+        old = RefreshToken(attrs["refresh"])
+        if is_revoked(old):
+            raise TokenError(_("Token is blacklisted"))
+        data = super().validate(attrs)
+        blacklist_token(old)
+        return data
 
 
 class LogoutSerializer(serializers.Serializer):
@@ -120,9 +132,13 @@ class LogoutSerializer(serializers.Serializer):
 
     def save(self, **kwargs: Any) -> None:
         try:
-            RefreshToken(self.validated_data["refresh"]).blacklist()
+            refresh = RefreshToken(self.validated_data["refresh"])
         except TokenError as exc:
             raise serializers.ValidationError({"refresh": str(exc)}) from exc
+        blacklist_token(refresh)
+        access = self.context["request"].auth
+        if access is not None:
+            blacklist_token(access)
 
 
 class ProfileSerializer(serializers.ModelSerializer):
@@ -171,6 +187,8 @@ class UpdateMeSerializer(serializers.Serializer):
             for field, value in profile_data.items():
                 setattr(profile, field, value)
             profile.save()
+        if "language" in profile_data:
+            set_user_language(instance.pk, profile.language)
         return instance
 
 
@@ -192,8 +210,7 @@ class ChangePasswordSerializer(serializers.Serializer):
         with transaction.atomic():
             user.set_password(self.validated_data["new_password"])
             user.save(update_fields=["password", "updated_at"])
-            for token in OutstandingToken.objects.filter(user=user):
-                BlacklistedToken.objects.get_or_create(token=token)
+        revoke_all_tokens(user.pk)
         return user
 
 

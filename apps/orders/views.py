@@ -41,6 +41,7 @@ class VisibleOrdersMixin:
 class CheckoutView(generics.CreateAPIView):
     serializer_class = CheckoutSerializer
     permission_classes = [IsOrderCustomer]
+    throttle_scope = "checkout"
 
 
 class OrderListView(VisibleOrdersMixin, QueryFilterMixin, generics.ListAPIView):

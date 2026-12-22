@@ -16,7 +16,9 @@ from rest_framework.exceptions import ValidationError
 
 from apps.cart.models import CartItem
 from apps.catalog.models import Product, Stock
+from apps.core.cache import bump_namespace_on_commit
 from apps.core.exceptions import ConflictError
+from apps.core.locks import multi_lock
 from apps.notifications.models import NotificationKind
 from apps.notifications.services import notify, notify_many
 from apps.users.models import User
@@ -35,8 +37,24 @@ def _send_confirmation(order_id: int, email: str) -> None:
     )
 
 
-@transaction.atomic
 def create_order_from_cart(user: User, shipping: dict[str, str]) -> Order:
+    """Checkout. Redis locks go around the transaction, never inside it.
+
+    The lock must be released after the commit, otherwise the next buyer could
+    get in before the stock change is visible. The user lock stops a double
+    click, the product locks queue buyers of the same goods. The database row
+    locks below stay as the last line of defence if a Redis lock expires.
+    """
+    product_ids = CartItem.objects.filter(cart__user=user).values_list(
+        "product_id", flat=True
+    )
+    names = [f"checkout:user:{user.pk}", *(f"stock:{pid}" for pid in product_ids)]
+    with multi_lock(names):
+        return _create_order(user, shipping)
+
+
+@transaction.atomic
+def _create_order(user: User, shipping: dict[str, str]) -> Order:
     cart_items = list(
         CartItem.objects.filter(cart__user=user)
         .select_related("product__category")
@@ -155,6 +173,7 @@ def apply_transition(
 
 
 def _release_stock(order: Order) -> None:
+    bump_namespace_on_commit("catalog")
     items = order.items.order_by("product_id").values_list("product_id", "quantity")
     for product_id, quantity in items:
         Stock.objects.filter(product_id=product_id).update(

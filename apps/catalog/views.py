@@ -4,7 +4,10 @@ from django.db.models import Prefetch, ProtectedError, QuerySet
 from django.shortcuts import get_object_or_404
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
+from rest_framework.request import Request
+from rest_framework.response import Response
 
+from apps.core.decorators import cache_response
 from apps.core.exceptions import ConflictError
 from apps.core.mixins import QueryFilterMixin
 from apps.users.permissions import IsAdminRole, IsSellerOrAdmin
@@ -51,11 +54,19 @@ class CategoryListView(QueryFilterMixin, generics.ListAPIView):
     filter_serializer_class = CategoryFilterSerializer
     queryset = Category.objects.filter(is_active=True)
 
+    @cache_response("catalog")
+    def get(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        return super().get(request, *args, **kwargs)
+
 
 class CategoryDetailView(generics.RetrieveAPIView):
     serializer_class = CategoryDetailSerializer
     permission_classes = [AllowAny]
     queryset = Category.objects.filter(is_active=True).prefetch_related("children")
+
+    @cache_response("catalog")
+    def get(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        return super().get(request, *args, **kwargs)
 
 
 class CategoryCreateView(generics.CreateAPIView):
@@ -90,6 +101,10 @@ class ProductListView(QueryFilterMixin, generics.ListAPIView):
     filter_serializer_class = ProductFilterSerializer
     queryset = public_products()
 
+    @cache_response("catalog")
+    def get(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        return super().get(request, *args, **kwargs)
+
 
 class ProductDetailView(generics.RetrieveAPIView):
     serializer_class = ProductDetailSerializer
@@ -99,6 +114,10 @@ class ProductDetailView(generics.RetrieveAPIView):
         .select_related("category", "stock")
         .prefetch_related("images")
     )
+
+    @cache_response("catalog")
+    def get(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        return super().get(request, *args, **kwargs)
 
 
 class SellerProductListView(QueryFilterMixin, generics.ListAPIView):

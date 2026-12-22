@@ -27,11 +27,13 @@ from .serializers import (
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]
+    throttle_scope = "register"
 
 
 class VerifyEmailView(generics.GenericAPIView):
     serializer_class = VerifyEmailSerializer
     permission_classes = [AllowAny]
+    throttle_scope = "otp"
 
     def post(self, request: Request) -> Response:
         serializer = self.get_serializer(data=request.data)
@@ -43,6 +45,7 @@ class VerifyEmailView(generics.GenericAPIView):
 class ResendOtpView(generics.GenericAPIView):
     serializer_class = ResendOtpSerializer
     permission_classes = [AllowAny]
+    throttle_scope = "otp"
 
     def post(self, request: Request) -> Response:
         serializer = self.get_serializer(data=request.data)
@@ -53,6 +56,7 @@ class ResendOtpView(generics.GenericAPIView):
 
 class LoginView(TokenObtainPairView):
     serializer_class = LoginSerializer
+    throttle_scope = "login"
 
 
 class RefreshView(TokenRefreshView):
